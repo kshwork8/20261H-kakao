@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nespresso KakaoTalk 푸시 메시지 성과 분석 · 2026 1H</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#14110f; --panel:#1d1916; --panel2:#241f1b;
+  --line:#37302a; --txt:#f3ede6; --muted:#a99e92; --muted2:#7d7064;
+  --gold:#c9a24b; --gold2:#e3c577; --green:#7bbf8f; --red:#e08a7a; --blue:#7aa7d8;
+  --chip:#2c2620;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.6;font-size:15px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{padding:54px 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(900px 320px at 78% -8%,rgba(201,162,75,.16),transparent)}
+.eyebrow{letter-spacing:.32em;font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1{font-size:30px;font-weight:800;margin:12px 0 8px;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:15px;max-width:780px}
+.meta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:var(--chip);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:4px 11px;border-radius:999px}
+
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 22px}
+nav.toc a{white-space:nowrap;font-size:13px;color:var(--muted);padding:6px 12px;border-radius:8px;text-decoration:none}
+nav.toc a:hover{color:var(--txt);background:var(--panel)}
+
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-n{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+h2{font-size:23px;font-weight:800;letter-spacing:-.3px}
+.sec-d{color:var(--muted);font-size:14px;margin-bottom:22px;max-width:860px}
+
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g4,.g3,.g2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:30px;font-weight:800;margin:6px 0 2px;letter-spacing:-1px}
+.kpi .yoy{font-size:12.5px;font-weight:700}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+.kpi .prev{font-size:11.5px;color:var(--muted2)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.panel .ph-d{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap;position:sticky;top:0}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.bar-cell{position:relative}
+.bar-cell .b{position:absolute;left:0;top:0;bottom:0;background:rgba(201,162,75,.16);border-radius:4px}
+.bar-cell span{position:relative}
+
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:11.5px;color:var(--muted);margin:1px 2px 1px 0}
+.chip.nv{color:var(--gold2);border-color:#4a3d22}
+.chip.or{color:var(--blue);border-color:#2c3a4a}
+.chip.dc{color:var(--green);border-color:#2c4a36}
+
+.callout{background:linear-gradient(180deg,rgba(201,162,75,.08),transparent);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:14px;margin-top:14px}
+.callout b{color:var(--gold2)}
+.insight-list{list-style:none}
+.insight-list li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line);font-size:14.5px}
+.insight-list li:before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.insight-list li:last-child{border-bottom:none}
+.insight-list .h{font-weight:700;color:var(--txt)}
+.insight-list .m{color:var(--muted)}
+
+.chartbox{position:relative;height:280px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.toolbar select,.toolbar input{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font-size:13px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{background:none;border:none;color:var(--muted);padding:6px 13px;border-radius:7px;font-size:13px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--gold);color:#1a1510}
+
+.msg-t td{vertical-align:top}
+.msg-t .ttl{max-width:340px;white-space:normal}
+.mini{font-size:11.5px;color:var(--muted2)}
+details.method{margin-top:10px}
+details.method summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:600;padding:6px 0}
+footer{padding:34px 0 60px;color:var(--muted2);font-size:12.5px}
+.note{font-size:12px;color:var(--muted2);margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.tabwrap{overflow-x:auto}
+.big{font-size:19px;font-weight:800}
+.tiny{font-size:11px;color:var(--muted2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Nespresso · Social Channel Monitoring</div>
+  <h1>카카오톡 푸시 메시지 성과 분석 · 2026 상반기</h1>
+  <p class="sub">브랜드팀 요청 기반 인사이트 리포트 — 신제품/프로모션 카테고리 분류, 타이틀 열람률·키워드 분석, 리스트 위치별 효율, 메시지 유형별 성과를 <b>전년 동기(2025 1H)</b>와 비교합니다.</p>
+  <div class="meta">
+    <span class="tag">데이터: Google Sheet (카카오 푸시 발송 로그)</span>
+    <span class="tag" id="tagCount">— 건</span>
+    <span class="tag">비교 기준: 2026 1H vs 2025 1H</span>
+    <span class="tag">기준일: 2026-06-29</span>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#overview">① 종합 성과</a>
+  <a href="#category">② 카테고리 분석</a>
+  <a href="#title">③ 타이틀·키워드</a>
+  <a href="#list">④ 리스트 위치</a>
+  <a href="#format">⑤ 메시지 유형</a>
+  <a href="#insight">⑥ 인사이트 종합</a>
+  <a href="#data">전체 데이터</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="sec-h"><span class="sec-n">01</span><h2>종합 성과 (YoY)</h2></div>
+  <p class="sec-d">2026 상반기 발송 메시지의 월평균 핵심 지표를 전년 상반기와 비교합니다. 친구 수 증가로 발송 모수는 늘었으나, 모수 확장 대비 열람률 흐름을 함께 확인하세요.</p>
+  <div class="grid g4" id="kpiCards"></div>
+  <p class="note">※ 2026 1H는 1~5월 발송분(14건) 기준입니다. 6월 발송이 아직 집계 전이라 '발송 메시지 수'의 단순 전년比는 참고용이며, 열람률·클릭률 등 비율 지표 위주로 해석하세요.</p>
+  <div class="split" style="margin-top:16px">
+    <div class="panel">
+      <h3>월별 열람률 · 클릭률 추이</h3>
+      <p class="ph-d">2025 1H → 2026 1H 월별 평균</p>
+      <div class="chartbox"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>발송 모수 vs 실 열람자 수</h3>
+      <p class="ph-d">채널 성장에 따른 절대 열람자 변화</p>
+      <div class="chartbox"><canvas id="reachChart"></canvas></div>
+    </div>
+  </div>
+  <div class="callout" id="ovCallout"></div>
+</section>
+
+<!-- ===== CATEGORY ===== -->
+<section id="category">
+  <div class="sec-h"><span class="sec-n">02</span><h2>카테고리 분석 — 신제품 / 프로모션</h2></div>
+  <p class="sec-d">메시지를 <b>신제품</b>(LE커피 · 블루보틀 커피 · 신규 머신)과 <b>프로모션</b>(라이브 · 커피 · 머신 · GWP)으로 1차 분류하고, 소분류별 성과를 전년과 비교합니다.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>1차 분류별 평균 성과</h3>
+      <p class="ph-d">열람률 / 클릭률 (2026 1H vs 2025 1H)</p>
+      <div class="chartbox"><canvas id="catChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>소분류별 성과 상세</h3>
+      <p class="ph-d">건수 · 평균 열람률 · 평균 클릭률 · 전년比 클릭률</p>
+      <div class="tabwrap"><table id="subTable"></table></div>
+    </div>
+  </div>
+  <div class="callout" id="catCallout"></div>
+  <details class="method"><summary>분류 기준 보기</summary>
+    <div class="note" id="classNote"></div>
+  </details>
+</section>
+
+<!-- ===== TITLE ===== -->
+<section id="title">
+  <div class="sec-h"><span class="sec-n">03</span><h2>타이틀 · 키워드 분석</h2></div>
+  <p class="sec-d">열람률은 타이틀 영향이 큽니다. Top/Low 메시지의 타이틀 패턴과, 구체적 할인률·캡슐 형태(<span class="chip nv">버츄오</span><span class="chip or">오리지널</span>) 등 키워드 사용 여부에 따른 성과 차이를 봅니다.</p>
+  <div class="toolbar">
+    <span class="tiny">기간</span>
+    <div class="seg" id="titlePeriod">
+      <button data-p="2026-1H" class="on">2026 1H</button>
+      <button data-p="2025-1H">2025 1H</button>
+      <button data-p="all">전체</button>
+    </div>
+    <span class="tiny">기준</span>
+    <div class="seg" id="titleMetric">
+      <button data-m="viewRate" class="on">열람률</button>
+      <button data-m="clickRate">클릭률</button>
+    </div>
+  </div>
+  <div class="split">
+    <div class="panel"><h3>🔺 Top 5</h3><p class="ph-d" id="topDesc"></p><div class="tabwrap"><table id="topTable"></table></div></div>
+    <div class="panel"><h3>🔻 Low 5</h3><p class="ph-d" id="lowDesc"></p><div class="tabwrap"><table id="lowTable"></table></div></div>
+  </div>
+  <div class="split" style="margin-top:14px">
+    <div class="panel">
+      <h3>키워드 사용 여부별 성과</h3>
+      <p class="ph-d">해당 키워드를 타이틀에 포함한 메시지 평균 (2026 1H)</p>
+      <div class="tabwrap"><table id="kwTable"></table></div>
+    </div>
+    <div class="panel">
+      <h3>앵글 유사성 — 전년 동월·동소재 비교</h3>
+      <p class="ph-d">반복 소재의 YoY 효율 변화</p>
+      <div class="tabwrap"><table id="angleTable"></table></div>
+    </div>
+  </div>
+  <div class="callout" id="titleCallout"></div>
+</section>
+
+<!-- ===== LIST ===== -->
+<section id="list">
+  <div class="sec-h"><span class="sec-n">04</span><h2>리스트 위치별 분석</h2></div>
+  <p class="sec-d">와이드 리스트형 메시지의 리스트 1~5 위치별 클릭 기여도를 봅니다. 동일 소재(예: 커피 할인)라도 리스트 배치 위치에 따라 성과 차이가 있는지 확인합니다.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>리스트 위치별 평균 클릭 점유율</h3>
+      <p class="ph-d">메시지 내 리스트 클릭 합 대비 각 위치 비중 (와이드 리스트형)</p>
+      <div class="chartbox"><canvas id="listChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>위치별 평균 클릭 수 &amp; 노출 빈도</h3>
+      <div class="tabwrap"><table id="listTable"></table></div>
+    </div>
+  </div>
+  <div class="split" style="margin-top:14px">
+    <div class="panel">
+      <h3>동일 소재 · 위치별 성과 — 커피 할인 리스트</h3>
+      <p class="ph-d">'할인'이 포함된 커피 프로모션 리스트의 배치 위치별 평균 클릭</p>
+      <div class="tabwrap"><table id="dealPosTable"></table></div>
+    </div>
+    <div class="panel">
+      <h3>소재 유형별 리스트 클릭 (위치 무관)</h3>
+      <p class="ph-d">리스트 메시지 키워드별 평균 클릭 수</p>
+      <div class="tabwrap"><table id="listTopicTable"></table></div>
+    </div>
+  </div>
+  <div class="callout" id="listCallout"></div>
+</section>
+
+<!-- ===== FORMAT ===== -->
+<section id="format">
+  <div class="sec-h"><span class="sec-n">05</span><h2>메시지 유형별 성과</h2></div>
+  <p class="sec-d">리스트형 · 카드형 · 와이드형 등 발송 유형별 평균 열람률·클릭률을 전년 상반기와 비교합니다.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>유형별 평균 열람률 / 클릭률</h3>
+      <p class="ph-d">2026 1H vs 2025 1H</p>
+      <div class="chartbox"><canvas id="fmtChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>유형별 상세</h3>
+      <div class="tabwrap"><table id="fmtTable"></table></div>
+    </div>
+  </div>
+  <div class="callout" id="fmtCallout"></div>
+</section>
+
+<!-- ===== INSIGHT ===== -->
+<section id="insight">
+  <div class="sec-h"><span class="sec-n">06</span><h2>인사이트 종합 &amp; 권장</h2></div>
+  <p class="sec-d">브랜드팀 4개 분석 축에서 도출한 핵심 시사점과 실행 제안입니다.</p>
+  <div class="g2 grid">
+    <div class="panel"><h3>핵심 발견</h3><ul class="insight-list" id="findList"></ul></div>
+    <div class="panel"><h3>다음 분기 실행 제안</h3><ul class="insight-list" id="recoList"></ul></div>
+  </div>
+</section>
+
+<!-- ===== DATA ===== -->
+<section id="data">
+  <div class="sec-h"><span class="sec-n">07</span><h2>전체 메시지 데이터</h2></div>
+  <p class="sec-d">발송 단위 원본 데이터입니다. 헤더 클릭 시 정렬, 상단 필터로 기간/분류/유형을 좁힐 수 있습니다.</p>
+  <div class="toolbar">
+    <select id="fHalf"><option value="">전체 기간</option><option value="2026-1H">2026 1H</option><option value="2025-1H">2025 1H</option><option value="2025-2H">2025 2H</option></select>
+    <select id="fClass"><option value="">전체 분류</option><option>신제품</option><option>프로모션</option><option>기타</option></select>
+    <select id="fFmt"><option value="">전체 유형</option></select>
+    <input id="fSearch" placeholder="타이틀/캠페인 검색" style="flex:1;min-width:140px">
+  </div>
+  <div class="tabwrap"><table id="dataTable" class="msg-t"></table></div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div>Nespresso Social Channel Monthly Monitoring · 카카오톡 푸시 분석 · 제작 함샤우트</div>
+  <div class="note">데이터 출처: 게시된 Google Sheet. 분류(신제품/프로모션 소분류)는 캠페인명·카테고리·타이틀 키워드 기반 규칙 분류이며 부록에서 기준을 확인할 수 있습니다. 일부 메시지는 신제품·프로모션 성격을 동시에 가져 1차 의도 기준으로 분류했습니다.</div>
+</footer>
+
+<script>
+const DATA = [{"date": "2025-01-14", "year": 2025, "month": 1, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "Naver Shopping Live", "categoryRaw": "쇼핑라이브", "send": 588356, "view": 293295, "viewRate": 50.0, "click": 30795, "clickRate": 11.0, "title": "놓치면 안될 새해 첫 라이브 🌅", "cta": "라이브 보러가기", "lists": [{"pos": 1, "clicks": 9255, "msg": "새해맞이 라이브\n 버츄오 팝 최대 49% 할인"}, {"pos": 2, "clicks": 7896, "msg": "커피러버를 위한 제휴카드\n 50% 캐시백 한정 혜택"}, {"pos": 3, "clicks": 5081, "msg": "사라진 커피의 미스터리\n 내일 오후 1시 공개 예정"}], "btn1": 7878, "btn2": 280, "share": null, "etc": 309, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": ["49%할인", "50%캐시백", "최대49%"], "capsule": ["버츄오"], "flags": ["한정", "라이브", "캐시백", "내일", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["라이브"]}}, {"date": "2025-01-15", "year": 2025, "month": 1, "half": "1H", "time": "13시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "2025 GC Campaign", "categoryRaw": "GC Campaign", "send": 586033, "view": 347563, "viewRate": 59.0, "click": 24787, "clickRate": 7.0, "title": "사라진 커피, 풀리지 않는 미스터리!", "cta": "", "lists": [{"pos": 1, "clicks": 3839, "msg": "비디오\n 이미지 내 멘션 X"}, {"pos": 2, "clicks": 4825, "msg": "네스프레소의 오랜 베스트셀러\n 오리지널 아르페지오💜​"}, {"pos": 3, "clicks": 4850, "msg": "풍부한 바디감과 코코아향​\n 버츄오 알티시오☕️"}, {"pos": 4, "clicks": 5381, "msg": "코코아향의 엑스트라 카페인\n NEW 아르페지오 엑스트라"}], "btn1": 5306, "btn2": 170, "share": null, "etc": 329, "class1": "기타", "class2": "캠페인 런칭", "kw": {"discounts": [], "capsule": ["버츄오", "오리지널"], "flags": ["NEW"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-01-24", "year": 2025, "month": 1, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "아르페지오 삼둥이", "categoryRaw": "GC Campaign", "send": 584068, "view": 342150, "viewRate": 59.0, "click": 43083, "clickRate": 13.0, "title": "아르페지오 삼둥이에 빠져, 보라💜", "cta": "", "lists": [{"pos": 1, "clicks": 7934, "msg": "커피가 필요한 모든 순간\n 보랏빛 매혹에 빠져, 보라"}, {"pos": 2, "clicks": 16536, "msg": "아르페지오 테이스팅 키트\n 사전 신청 & 선착순 혜택🕺"}, {"pos": 3, "clicks": 11068, "msg": "즐거운 '설'프라이즈 혜택🔮\n 5천원 커피 지원금"}], "btn1": 6750, "btn2": 267, "share": null, "etc": 421, "class1": "프로모션", "class2": "커피 프로모션", "kw": {"discounts": [], "capsule": [], "flags": ["선착순"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-02-11", "year": 2025, "month": 2, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "블루보틀 Blend No.1 출시​", "categoryRaw": "신제품 출시, 쇼핑라이브", "send": 582719, "view": 353939, "viewRate": 61.0, "click": 66565, "clickRate": 19.0, "title": "블루보틀 블렌드 No.1 한정 판매!", "cta": "보러가기", "lists": [{"pos": 1, "clicks": 30805, "msg": "블루보틀, \n 이제 한번의 터치로\n 당신의 일상에"}, {"pos": 2, "clicks": 8782, "msg": "오늘 오후 7시 📢\n 머신 최대 53% 할인 라이브"}, {"pos": 3, "clicks": 9643, "msg": "오직 공홈에서만💝\n 3가지 특별 할인 혜택"}], "btn1": 16115, "btn2": 518, "share": null, "etc": 544, "class1": "신제품", "class2": "블루보틀 커피", "kw": {"discounts": ["53%할인", "최대53%"], "capsule": [], "flags": ["한정", "라이브", "오늘", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정"]}}, {"date": "2025-02-14", "year": 2025, "month": 2, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "이달의 커피", "categoryRaw": "이달의 커피", "send": 581244, "view": 339032, "viewRate": 58.0, "click": 22788, "clickRate": 7.0, "title": "발렌타인 맞이 달콤한 2월의 커피💖", "cta": "", "lists": [{"pos": 1, "clicks": 5452, "msg": "사랑하는 사람과 즐기기 좋은\n 발렌타인 데이 커피 추천!"}, {"pos": 2, "clicks": 5061, "msg": "달콤한 푸드&바이츠🍪\n 커피와 함께 더 완벽하게!"}, {"pos": 3, "clicks": 4280, "msg": "이달의 커피와 책📚\n ‘냉정과 열정 사이’ 소셜 이벤트"}], "btn1": 7373, "btn2": 176, "share": 3, "etc": 342, "class1": "프로모션", "class2": "커피 프로모션", "kw": {"discounts": [], "capsule": [], "flags": ["이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-02-28", "year": 2025, "month": 2, "half": "1H", "time": "15시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "신세계 강남점 부티크 리로케이션 오픈 및 프로모션​", "categoryRaw": "부티크 리뉴얼", "send": 29660, "view": 18333, "viewRate": 62.0, "click": 1819, "clickRate": 10.0, "title": "부티크 신세계 강남점 리뉴얼 기념 선착순 혜택💝", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "텍스트X"}], "btn1": 1683, "btn2": null, "share": 17, "etc": null, "class1": "기타", "class2": "부티크", "kw": {"discounts": [], "capsule": [], "flags": ["선착순"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["선착순"]}}, {"date": "2025-03-06", "year": 2025, "month": 3, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 팝 라일락 출시", "categoryRaw": "신제품 출시, 쇼핑라이브", "send": 582504, "view": 342507, "viewRate": 59.0, "click": 34926, "clickRate": 10.0, "title": "NEW 버츄오 팝! 라일락 출시💜", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 8324, "msg": "따스한 봄, 라일락 빛으로\n 보통의 하루를 더블로 진하게"}, {"pos": 2, "clicks": 9386, "msg": "버츄오 팝 라일락 출시 기념!\n 최대 46% 할인 라이브"}, {"pos": 3, "clicks": 8173, "msg": "커피 다이어리 사전 신청\n 한정판 냥냥빔 스티커 제공🐾"}, {"pos": 4, "clicks": 3133, "msg": "맛잘알 네스프레소\n @미쉐린 가이드 서울&부산 2025"}], "btn1": 5266, "btn2": 218, "share": null, "etc": 320, "class1": "신제품", "class2": "신규 머신", "kw": {"discounts": ["46%할인", "최대46%"], "capsule": ["버츄오"], "flags": ["한정", "NEW", "출시", "라이브", "최대"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW", "출시"]}}, {"date": "2025-03-14", "year": 2025, "month": 3, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "화이트 초콜릿 스트로베리 출", "categoryRaw": "신제품 출시, 이달의 커피", "send": 581585, "view": 338231, "viewRate": 58.0, "click": 35757, "clickRate": 11.0, "title": "봄 한정! 화이트데이 신제품 도착💌", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 11814, "msg": "화이트 초콜릿 & 스트로베리향\n *5천원 프로모션과 함께 만나보세요!"}, {"pos": 2, "clicks": 5008, "msg": "설렘이 가득한 봄의 시작🌸\n 이달의 커피와 도서 이벤트"}, {"pos": 3, "clicks": 4369, "msg": "지금! 버츄오 머신 특가 찬스\n 커피 클래스 참여권까지✨"}, {"pos": 4, "clicks": 6828, "msg": "에드워드 리와 이지명 쉐프의\n 한정판 디저트&커피 경험"}], "btn1": 7006, "btn2": 242, "share": null, "etc": 401, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "프로모션", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정"]}}, {"date": "2025-03-25", "year": 2025, "month": 3, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 팝 체험", "categoryRaw": "프로모션", "send": 581200, "view": 347790, "viewRate": 60.0, "click": 36782, "clickRate": 11.0, "title": "🎉버츄오 팝 역대 최대 할인🎉", "cta": "지금 확인하기", "lists": [{"pos": 1, "clicks": 10880, "msg": "절대 놓치면 안될\n 버츄오 일부 역대 최대 할인과\n 커피 클래스 선착순 신청!"}, {"pos": 2, "clicks": 2799, "msg": "네스프레소가 추천하는\n 우리 집 맞춤 커피 머신은?🏡"}, {"pos": 3, "clicks": 4828, "msg": "버츄오 디스커버리 클럽\n 홈카페 즐길 체험단 모집 중🌸"}, {"pos": 4, "clicks": 8506, "msg": "세계 3대 전설의 커피 귀환\n 하와이코나 한정 재출시🌋"}], "btn1": 8971, "btn2": 240, "share": null, "etc": 416, "class1": "프로모션", "class2": "머신 프로모션", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "선착순", "출시", "역대", "최대", "재출시"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["역대", "최대"]}}, {"date": "2025-04-08", "year": 2025, "month": 4, "half": "1H", "time": "17시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "바닐라 디카페인 출시", "categoryRaw": "프로모션, 신제품 출시, 이달의 커피", "send": 581534, "view": 339050, "viewRate": 58.0, "click": 40523, "clickRate": 12.0, "title": "오래 기다린 디카페인 커피 출시💛", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 11478, "msg": "부드러운 봄을 더 부드럽게!\n 스위트 바닐라향 디카페나토 출시"}, {"pos": 2, "clicks": 3532, "msg": "몰입형 팝업스토어로의 초대🌸​\n 버츄오 하우스 @성수"}, {"pos": 3, "clicks": 2929, "msg": "4월, 여유를 되찾아가는 한 달🍊\n 이달의 커피와 도서"}, {"pos": 4, "clicks": 8509, "msg": "곧 저녁 8시 30분⏰​\n 컬리 라이브 최대 56% 할인"}, {"pos": 5, "clicks": 6848, "msg": "카카오 톡딜위크\n 오리지널 커피 4 슬리브팩 15% 할인"}], "btn1": 6479, "btn2": 254, "share": 3, "etc": 364, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": ["15%할인", "56%할인", "최대56%"], "capsule": ["버츄오", "오리지널"], "flags": ["출시", "라이브", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["출시"]}}, {"date": "2025-04-11", "year": 2025, "month": 4, "half": "1H", "time": "11시", "formatRaw": "캐러셀", "format": "카드형(캐러셀)", "campaign": "버츄오 하우스 팝업", "categoryRaw": "버츄오 팝업", "send": 580827, "view": 328054, "viewRate": 56.0, "click": 20750, "clickRate": 6.0, "title": "", "cta": "", "lists": [], "btn1": null, "btn2": null, "share": null, "etc": 4550, "class1": "기타", "class2": "팝업", "kw": {"discounts": [], "capsule": [], "flags": []}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-04-21", "year": 2025, "month": 4, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "네이버 쇼핑 라이브", "categoryRaw": "쇼핑라이브, 프로모션", "send": 582657, "view": 342289, "viewRate": 59.0, "click": 64283, "clickRate": 19.0, "title": "놀라운 혜택으로 가정의 달 준비💐", "cta": "LIVE 입장", "lists": [{"pos": 1, "clicks": 13887, "msg": "마음을 담아 준비하는 선물\n 최대 51% 할인 혜택과 기프트 증정"}, {"pos": 2, "clicks": 8878, "msg": "프리미엄 커피, 하와이 코나\n 만날 수 있는 마지막 기회"}, {"pos": 3, "clicks": 12958, "msg": "선물하기 단독🎁\n 버츄오 인기 4 슬리브팩 15% 할인"}, {"pos": 4, "clicks": 9510, "msg": "커피 짝꿍 푸드&바이츠\n 100 캡슐 구매 30% 할인"}, {"pos": 5, "clicks": 9232, "msg": "스타벅스® 홈카페 패키지💕\n 오직 공홈에서 38% 할인"}], "btn1": 8860, "btn2": 328, "share": null, "etc": 539, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": ["15%할인", "30%할인", "38%할인", "51%할인", "최대51%"], "capsule": ["버츄오"], "flags": ["단독", "증정", "마지막", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-05-01", "year": 2025, "month": 5, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "땡큐 프로모션", "categoryRaw": "프로모션, 환경 관련", "send": 582271, "view": 336176, "viewRate": 58.0, "click": 53291, "clickRate": 16.0, "title": "소중한 마음을 전하는 시간🎁", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 10989, "msg": "사랑을 가득 담아 선물하세요\n 50캡슐 이상 구매 시 2,000원 할인\n 100캡슐 이상 구매 시 5,000원 할인"}, {"pos": 2, "clicks": 17292, "msg": "가정의 달 특집🌻\n 오리지널 커피 할인과 선착순 선물"}, {"pos": 3, "clicks": 5892, "msg": "네이버페이 캐시백 혜택으로\n 마음을 담은 선물 준비💚"}, {"pos": 4, "clicks": 5086, "msg": "롯데호텔 부산 단독✨\n 커피로 완성하는 럭셔리 휴식"}, {"pos": 5, "clicks": 7401, "msg": "지구를 아끼는 한걸음🌍\n 모이면 바뀐다, 신규 재활용백"}], "btn1": 5875, "btn2": 209, "share": null, "etc": 443, "class1": "프로모션", "class2": "GWP 프로모션", "kw": {"discounts": [], "capsule": ["오리지널"], "flags": ["선착순", "단독", "캐시백"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-05-15", "year": 2025, "month": 5, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "네이버 쇼핑 라이브", "categoryRaw": "쇼핑라이브, 이달의 커피", "send": 582485, "view": 329775, "viewRate": 57.0, "click": 49486, "clickRate": 15.0, "title": "시즌 한정! 썸머 컬렉션 라이브💚", "cta": "라이브 입장", "lists": [{"pos": 1, "clicks": 10230, "msg": "여름 안에서\n 아이스 커피로 쿨하게"}, {"pos": 2, "clicks": 9260, "msg": "생기를 담은 여름 컬러\n NEW 버츄오 팝 피스타치오🌿"}, {"pos": 3, "clicks": 5665, "msg": "서울재즈페스티벌 오실 분?\n 네쏘 특파원 모집 이벤트🎷"}, {"pos": 4, "clicks": 5145, "msg": "나들이하기 좋은 5월​\n 이달의 커피와 도서 이벤트​👒"}, {"pos": 5, "clicks": 9848, "msg": "다같이 즐기는 톡딜위크\n 버츄오 4 슬리브 팩 할인🫢"}], "btn1": 8468, "btn2": 250, "share": 1, "etc": 506, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "NEW", "라이브", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정", "라이브"]}}, {"date": "2025-05-23", "year": 2025, "month": 5, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "시즌 한정 출시", "categoryRaw": "신제품 출시", "send": 581816, "view": 340698, "viewRate": 59.0, "click": 37454, "clickRate": 11.0, "title": "김고은도 즐기는 신상 아이스 커피☀️", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 9077, "msg": "이 여름, 완벽한 한잔!\n 시즌 한정 커피 출시"}, {"pos": 2, "clicks": 7176, "msg": "달콤한 풍미의 여름 커피💛\n 피스타치오&코코넛 바닐라향"}, {"pos": 3, "clicks": 10477, "msg": "네쏘와 쿨해지는 여름😋\n 선착순 기프트 증정 기획전"}, {"pos": 4, "clicks": 3983, "msg": "네이버페이 캐시백으로✨\n 부담 없이 여름 홈카페 완성"}], "btn1": 6045, "btn2": 215, "share": 2, "etc": 385, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": [], "capsule": [], "flags": ["한정", "선착순", "신상", "출시", "캐시백", "증정"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["신상"]}}, {"date": "2025-06-05", "year": 2025, "month": 6, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "환경의 날", "categoryRaw": "환경 관련, 이달의 커피, 프로모션", "send": 582520, "view": 335898, "viewRate": 58.0, "click": 44467, "clickRate": 13.0, "title": "환경 지킴이 네쏘와 재활용 실천🌏", "cta": "이벤트 참여하기", "lists": [{"pos": 1, "clicks": 13185, "msg": "지구를 위한 작은 실천\n 모이면 바뀐다\n 재활용으로 환경 지키고\n 경품도 받자"}, {"pos": 2, "clicks": 4048, "msg": "활력이 넘치는 따뜻한 6월\n 이달의 커피와 도서 추천🌱"}, {"pos": 3, "clicks": 10125, "msg": "핫한 여름, 쿨한 혜택!\n 썸머 기획전 최대 57%🩵​"}, {"pos": 4, "clicks": 7131, "msg": "리빌 콜드 커피 글라스 세트​\n 20% 특별 할인🧊​"}, {"pos": 5, "clicks": 4486, "msg": "4가지 아이스 커피 레시피\n 홈카페 정복 커피 클래스🍹"}], "btn1": 4849, "btn2": 187, "share": 1, "etc": 358, "class1": "기타", "class2": "환경", "kw": {"discounts": ["최대57%"], "capsule": [], "flags": ["최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-06-23", "year": 2025, "month": 6, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "썸머 커피 클래스", "categoryRaw": "프로모션", "send": 583542, "view": 350874, "viewRate": 60.0, "click": 64798, "clickRate": 18.0, "title": "네쏘와 함께 떠나는 커피 탐험💭", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 6954, "msg": "특별한 푸드 페어링과 함께\n 아이스 홈카페 정복\n 썸머 커피 클래스"}, {"pos": 2, "clicks": 27155, "msg": "단 8일!\n 놓치면 안 될 커피 할인과 사은품 혜택"}, {"pos": 3, "clicks": 5893, "msg": "오늘이 마지막 날!\n 버츄오 테이스팅 키트 & 리추얼 북"}, {"pos": 4, "clicks": 11639, "msg": "네이버 라운지 멤버만🤍\n 6일간 시크릿 혜택 모두 받기"}, {"pos": 5, "clicks": 5444, "msg": "공홈 한정 34% 런칭 할인\n 버츄오 스타벅스® 홈카페팩"}], "btn1": 6789, "btn2": 299, "share": 0, "etc": 523, "class1": "프로모션", "class2": "커피 프로모션", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "사은품", "마지막", "오늘"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-07-15", "year": 2025, "month": 7, "half": "2H", "time": "19시", "formatRaw": "와이드이미지", "format": "와이드형(이미지)", "campaign": "블루보틀 네이버 쇼핑 라이브", "categoryRaw": "쇼핑라이브", "send": 588516, "view": 340366, "viewRate": 58.0, "click": 47746, "clickRate": 14.0, "title": "[단독] 버츄오 팝+ 블루보틀 홈카페 패키지 첫 공개💙\n 네쇼라에서 가장 먼저 선보이는 패키지, 한정 수량이니 놓치지 마세요!", "cta": "", "lists": [], "btn1": 18833, "btn2": 1214, "share": 1, "etc": 881, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "단독"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "단독"]}}, {"date": "2025-07-17", "year": 2025, "month": 7, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "블루보틀 놀라 스타일 블렌드 출시", "categoryRaw": "신제품 출시", "send": 593048, "view": 345203, "viewRate": 58.0, "click": 46966, "clickRate": 14.0, "title": "블루보틀 커피 놀라 스타일 블렌드💙", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 17417, "msg": "블루보틀의 NOLA\n 이제 네스프레소에서"}, {"pos": 2, "clicks": 10593, "msg": "최대 46% 할인!\n #오후7시 #썸머피크닉라이브"}, {"pos": 3, "clicks": 5755, "msg": "4일간의 행복🎁\n #나를위한특가 #카카오포미위크"}, {"pos": 4, "clicks": 3812, "msg": "더 깊은 커피경험🕵️‍​\n #블라인드키트 #커피탐정노트"}], "btn1": 8588, "btn2": 249, "share": 1, "etc": 441, "class1": null, "class2": null, "kw": {"discounts": ["46%할인", "최대46%"], "capsule": [], "flags": ["라이브", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-07-23", "year": 2025, "month": 7, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "카페 플로리안 출시", "categoryRaw": "신제품 출시", "send": 596879, "view": 355055, "viewRate": 59.0, "click": 38344, "clickRate": 11.0, "title": "시대를 초월한 커피, 카페 플로리안☕", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 13577, "msg": "베네치아의 300년 역사를 담은\n 카페 플로리안 출시"}, {"pos": 2, "clicks": 5397, "msg": "썸머 스폐셜 라이브\n 버츄오 머신 최대 61% 할인"}, {"pos": 3, "clicks": 6848, "msg": "카쇼라 위크 이벤트\n 오리지널 커피 최대 15% 할인"}, {"pos": 4, "clicks": 4172, "msg": "시원한 아이스 커피의 계절\n 7월의 커피와 도서 추천"}], "btn1": 7634, "btn2": 255, "share": null, "etc": 359, "class1": null, "class2": null, "kw": {"discounts": ["15%할인", "61%할인", "최대15%", "최대61%"], "capsule": ["버츄오", "오리지널"], "flags": ["출시", "라이브", "최대", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-08-07", "year": 2025, "month": 8, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "디카페인 2종 출시", "categoryRaw": "신제품 출시", "send": 606812, "view": 354147, "viewRate": 58.0, "click": 57975, "clickRate": 16.0, "title": "무더운 여름, 디카페인 2종 출시💫", "cta": "구매하기", "lists": [{"pos": 1, "clicks": 10167, "msg": "비엔나 룽고 디카페나토\n 더블에스프레소 키아로 디카페나토"}, {"pos": 2, "clicks": 16965, "msg": "오리지널 커피 최대 15% 할인\n 사은품 증정 이벤트🎉"}, {"pos": 3, "clicks": 11438, "msg": "카카오 톡딜위크\n 머신·커피 최대 46% 할인🎁"}, {"pos": 4, "clicks": 9490, "msg": "부티크 오픈 혜택\n 기프트 증정·체험 이벤트💛"}], "btn1": 8941, "btn2": 347, "share": 1, "etc": 468, "class1": null, "class2": null, "kw": {"discounts": ["15%할인", "46%할인", "최대15%", "최대46%"], "capsule": ["오리지널"], "flags": ["출시", "증정", "사은품", "최대", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["출시"]}}, {"date": "2025-08-12", "year": 2025, "month": 8, "half": "2H", "time": "8:30", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "컬리 라이브", "categoryRaw": "쇼핑라이브", "send": 605179, "view": 359152, "viewRate": 59.0, "click": 81650, "clickRate": 23.0, "title": "오직 90분! 한정 특가 라이브💜", "cta": "라이브 보기", "lists": [{"pos": 1, "clicks": 21396, "msg": "놓치면 후회하는 라이브 찬스\n 최대 60% 할인!"}, {"pos": 2, "clicks": 6485, "msg": "달콤새콤함으로 무더위 극복!\n 8월의 커피와 도서 추천"}, {"pos": 3, "clicks": 20207, "msg": "태양을 피하는 방법!\n 커피 150 캡슐 구매 기프트"}, {"pos": 4, "clicks": 17663, "msg": "나를 위한 선물!\n 사은품+쿠폰+카카오페이 할인"}], "btn1": 14700, "btn2": 388, "share": 1, "etc": 663, "class1": null, "class2": null, "kw": {"discounts": ["60%할인", "최대60%"], "capsule": [], "flags": ["한정", "라이브", "쿠폰", "사은품", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정", "라이브"]}}, {"date": "2025-08-19", "year": 2025, "month": 8, "half": "2H", "time": "9시", "formatRaw": "쿠폰", "format": "쿠폰형", "campaign": "부티크 오리지널 테이스팅 키트 쿠폰 메시지", "categoryRaw": "프로모션", "send": 603368, "view": 353748, "viewRate": 59.0, "click": 52217, "clickRate": 15.0, "title": "네스프레소 부티크 선착순 단독 혜택☕️", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "모든 커피 캡슐 구매시,\n 오리지널 테이스팅 키트 증정"}], "btn1": null, "btn2": null, "share": 312, "etc": null, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["오리지널"], "flags": ["선착순", "단독", "증정"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["선착순", "단독"]}}, {"date": "2025-08-28", "year": 2025, "month": 8, "half": "2H", "time": "15시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "버츄오 플러스 크롬 에디션 출시", "categoryRaw": "신제품 출시", "send": 605041, "view": 358561, "viewRate": 59.0, "click": 29922, "clickRate": 8.0, "title": "NEW 버츄오 플러스 크롬🩶\n \n 당신의 홈카페 분위기를 고급스럽게 만들어줄 NEW 버츄오 플러스 크롬, 눈부신 존재감으로 매일의 커피가 특별해집니다.\n \n - 크롬으로 완성된 세련된 디자인\n - 프리미엄 경험의 자동 오픈 헤드\n - 다양한 스타일로 즐기는 버츄오 커피", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "시선을 사로잡는 눈부신 존재감\n 버츄오 플러스 크롬 에디션"}], "btn1": 24494, "btn2": 0, "share": 227, "etc": null, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW"]}}, {"date": "2025-09-04", "year": 2025, "month": 9, "half": "2H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 플러스 크롬 론칭 네이버 라이브", "categoryRaw": "쇼핑라이브", "send": 604604, "view": 339105, "viewRate": 56.0, "click": 41584, "clickRate": 12.0, "title": "주목📢 버츄오 플러스 크롬 라이브​", "cta": "라이브 보러가기", "lists": [{"pos": 1, "clicks": 9611, "msg": "최대 51% 할인\n 론칭 라이브 놓치지 마세요!"}, {"pos": 2, "clicks": 3975, "msg": "버츄오 플러스 크롬 ​\n 디스커버리 클럽 절찬 모집🩶"}, {"pos": 3, "clicks": 8869, "msg": "버츄오 90 캡슐 구매 시​\n 커피 캘리그라피 노트 증정"}, {"pos": 4, "clicks": 4296, "msg": "나를 위한 포미위크 기획전\n 할인 & 증정 & 선물 혜택"}, {"pos": 5, "clicks": 10044, "msg": "새가버치 프로젝트 D-1\n 우체국 반납도, 풍성한 혜택도"}], "btn1": 4085, "btn2": 241, "share": 2, "etc": 347, "class1": null, "class2": null, "kw": {"discounts": ["51%할인", "최대51%"], "capsule": ["버츄오"], "flags": ["라이브", "증정", "최대"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["라이브"]}}, {"date": "2025-09-17", "year": 2025, "month": 9, "half": "2H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "새가버치 캠페인 참여 유도", "categoryRaw": "환경 관련", "send": 607461, "view": 345098, "viewRate": 57.0, "click": 66458, "clickRate": 19.0, "title": "새가버치, 캡슐의 새활용 프로젝트♻️", "cta": "신청하기", "lists": [{"pos": 1, "clicks": 29739, "msg": "다 마신 커피 캡슐을 모아\n 새활용의 가치를 경험해 보세요!"}, {"pos": 2, "clicks": 9645, "msg": "특별한 추석 라이브\n 지금 바로, 최대 45% 할인🥳"}, {"pos": 3, "clicks": 4591, "msg": "선선한 가을 아침을 여는​\n 9월의 커피와 책 추천🍂​"}, {"pos": 4, "clicks": 4531, "msg": "버츄오 플러스 크롬 경품\n 스타벅스 레시피 이벤트🏆"}, {"pos": 5, "clicks": 10638, "msg": "오리지널 유저를 위한\n 최대 20% 할인과 기프트🎁"}], "btn1": 6410, "btn2": 346, "share": null, "etc": 424, "class1": null, "class2": null, "kw": {"discounts": ["20%할인", "45%할인", "최대20%", "최대45%"], "capsule": ["버츄오", "오리지널"], "flags": ["라이브", "최대", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-09-24", "year": 2025, "month": 9, "half": "2H", "time": "15시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "블루보틀 블렌드 NO.2", "categoryRaw": "신제품 출시", "send": 621040, "view": 359560, "viewRate": 58.0, "click": 31459, "clickRate": 9.0, "title": "NEW 블루보틀 블렌드 NO.2🩵​\n \n 잘 익은 베리향과 고소한 비스킷향, 부드럽고 균형 잡힌 바디감의 블렌드 NO.2는 한층 특별한 커피 경험을 완성해요.​\n \n ​선선한 가을, 풍성한 크레마로 즐기기 딱 좋은 이번 블렌드. 커피 한 잔에 담긴 정성을 느껴보세요.", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "블루보틀 블렌드 NO.2\n 네스프레소와 블루보틀의 두 번째 블렌드"}], "btn1": 28939, "btn2": null, "share": 226, "etc": null, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": [], "flags": ["NEW"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["NEW"]}}, {"date": "2025-10-01", "year": 2025, "month": 10, "half": "2H", "time": "15:30", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "카카오 브랜드 데이", "categoryRaw": "쇼핑라이브", "send": 622944, "view": 347387, "viewRate": 56.0, "click": 32042, "clickRate": 8.0, "title": "단 3일! 카카오 브랜드데이✨​", "cta": "바로 확인하기", "lists": [{"pos": 1, "clicks": 8828, "msg": "놓치면 안 될 최대 53% 할인 혜택"}, {"pos": 2, "clicks": 9671, "msg": "커피 캡슐로 탄생한 램프💡\n 크롬 구매 시 선착순 받기"}, {"pos": 3, "clicks": 3549, "msg": "네스프레소의 커피 세계관🌏​\n 나의 커피 취향 탐색하기"}], "btn1": 9295, "btn2": 199, "share": null, "etc": 374, "class1": null, "class2": null, "kw": {"discounts": ["53%할인", "최대53%"], "capsule": [], "flags": ["선착순", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2025-10-21", "year": 2025, "month": 10, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "프리 페스티브 출시", "categoryRaw": "신제품 출시", "send": 633186, "view": 365713, "viewRate": 58.0, "click": 60382, "clickRate": 17.0, "title": "시즌 한정 커피로 깊어지는 가을🍁", "cta": "구매하기", "lists": [{"pos": 1, "clicks": 10511, "msg": "카카오 쇼핑 페스타에는 만나는\n 시즌 한정 커피 특별 혜택"}, {"pos": 2, "clicks": 4024, "msg": "깊어지는 낭만의 계절\n 10월의 커피와 책 추천"}, {"pos": 3, "clicks": 26096, "msg": "사은품 증정 이벤트\n 8만원 이상 구매 시 머그컵 증정"}, {"pos": 4, "clicks": 2352, "msg": "나만을 위한 커피 앱\n 새로워진 쇼핑 경험"}, {"pos": 5, "clicks": 7223, "msg": "전국 우체국에서\n 더욱 쉬워진 재활용백 반납"}], "btn1": 9332, "btn2": 279, "share": null, "etc": 487, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": [], "flags": ["한정", "증정", "사은품", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정"]}}, {"date": "2025-10-27", "year": 2025, "month": 10, "half": "2H", "time": "15시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "카쇼라", "categoryRaw": "쇼핑라이브", "send": 632280, "view": 354916, "viewRate": 56.0, "click": 29625, "clickRate": 8.0, "title": "최대 53% 할인 + 라이브 한정 사은품 혜택🎁 바로 오늘! 카쇼라 라이브에서만​\n \n 혜택 ① 머신 최대 53% 할인​\n 혜택 ② 커피 최대 15% 할인​\n 혜택 ③ 다양한 라이브 한정 사은품​\n 혜택 ④ 4가지 재밌는 참여 이벤트​\n \n 이번 연말 어드벤트 캘린더도, 시즌 한정 커피도 선보일 예정이니, 지금 바로 알림 설정하고 다양한 혜택들을 만나보세요!​", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "시즌 한정 커피 출시\n 따뜻한 커피 한 잔 어텀?"}], "btn1": 27863, "btn2": null, "share": 173, "etc": null, "class1": null, "class2": null, "kw": {"discounts": ["15%할인", "53%할인", "최대15%", "최대53%"], "capsule": [], "flags": ["한정", "출시", "라이브", "사은품", "오늘", "최대", "이벤트"]}, "kwTitle": {"discounts": ["15%할인", "53%할인", "최대15%", "최대53%"], "capsule": [], "flags": ["한정", "라이브", "사은품", "오늘", "최대", "이벤트"]}}, {"date": "2025-11-04", "year": 2025, "month": 11, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "페스티브 시즌 한정 커피 출시", "categoryRaw": "신제품 출시, 쇼핑라이브", "send": 637659, "view": 360295, "viewRate": 57.0, "click": 39610, "clickRate": 11.0, "title": "NEW 페스티브 시즌 한정 커피🌟​", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 10080, "msg": "페스티브 커피 3종 출시\n 특별한 레시피 시음 이벤트까지!"}, {"pos": 2, "clicks": 6807, "msg": "한 칸씩 여는 매일의 설렘\n 어드벤트 캘린더 출시🎁"}, {"pos": 3, "clicks": 2701, "msg": "마법 같은 순간으로의 초대\n 네이버 쇼핑 라이브🧚"}, {"pos": 4, "clicks": 7558, "msg": "스타벅스® for 버츄오 팩\n 만원 할인의 행복💗"}, {"pos": 5, "clicks": 4743, "msg": "완벽한 선물, 페스티브 컬렉션​\n 카카오 프로모션으로✨"}], "btn1": 7068, "btn2": 195, "share": 1, "etc": 384, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "NEW", "출시", "라이브", "프로모션", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정", "NEW"]}}, {"date": "2025-11-26", "year": 2025, "month": 11, "half": "2H", "time": "19시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "카쇼라_IOS", "categoryRaw": "쇼핑라이브", "send": 226906, "view": 111406, "viewRate": 49.0, "click": 12250, "clickRate": 11.0, "title": "최대 55% 할인과 라이브 한정 기프트 증정🎁\n \n 혜택 ① 머신 최대 55% 할인\n 혜택 ② 커피 최대 15% 할인\n 혜택 ③ 라이브 구매 한정 사은품 증정\n 혜택 ④ 구매, 소통만 해도 추가 보너스 혜택\n \n 지금 바로 쇼핑 라이브에 참여하고 넘치는 혜택들을 만나보세요!", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "겨울맞이 특별 쇼핑 라이브\n 최대 55% 할인 특가!"}], "btn1": 11510, "btn2": 0, "share": 55, "etc": null, "class1": null, "class2": null, "kw": {"discounts": ["15%할인", "55%할인", "최대15%", "최대55%"], "capsule": [], "flags": ["한정", "라이브", "증정", "사은품", "최대"]}, "kwTitle": {"discounts": ["15%할인", "55%할인", "최대15%", "최대55%"], "capsule": [], "flags": ["한정", "라이브", "증정", "사은품", "최대"]}}, {"date": "2025-11-26", "year": 2025, "month": 11, "half": "2H", "time": "19시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "카쇼라_안드로이드", "categoryRaw": "쇼핑라이브", "send": 392503, "view": 239584, "viewRate": 61.0, "click": 27549, "clickRate": 11.0, "title": "네스프레소가 선물을 보냈어요🎁\n \n 최대 11만원 할인 받을 수 있는 쇼핑 라이브 입장권을 지금 확인해 보세요!\n \n ✦ 버츄오 팝 & 커피 캡슐 12개 세트\n 199,000 → 89,000\n ✦ 오리지널 베스트셀러 4 슬리브 팩\n 31,600 → 25,800\n \n 따뜻한 겨울을 위한 준비,\n 지금 바로 쇼핑 라이브에서 만나보세요!", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "추워지니까 가격도 같이 낮췄어요\n 최대 11만원 할인 특가!"}], "btn1": 26105, "btn2": 0, "share": 84, "etc": null, "class1": null, "class2": null, "kw": {"discounts": ["11만원할인"], "capsule": ["버츄오", "오리지널"], "flags": ["라이브", "최대"]}, "kwTitle": {"discounts": ["11만원할인"], "capsule": ["버츄오", "오리지널"], "flags": ["라이브", "최대"]}}, {"date": "2025-12-08", "year": 2025, "month": 12, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "나노포머 출시", "categoryRaw": "신제품 출시", "send": 651494, "view": 360428, "viewRate": 55.0, "click": 27328, "clickRate": 8.0, "title": "콜드폼의 신세계! 나노포머 출시✨", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 7733, "msg": "부드러움이 완성되는 순간\n NEW 나노포머"}, {"pos": 2, "clicks": 6765, "msg": "부드러운 콜드폼의 비밀​\n 나노포머 홈카페 레시피 전수"}, {"pos": 3, "clicks": 4157, "msg": "선물을 열어보는 순간의 설렘\n 12월의 커피레터"}, {"pos": 4, "clicks": 2444, "msg": "삼라 오리진 국내 첫공개\n 더 위켄드 리스닝 커피 파티"}], "btn1": 5637, "btn2": 179, "share": null, "etc": 313, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": [], "flags": ["NEW", "출시"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["출시"]}}, {"date": "2025-12-12", "year": 2025, "month": 12, "half": "2H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "현백 울산 부티크 오픈", "categoryRaw": "부티크 리뉴얼", "send": 48563, "view": 26028, "viewRate": 54.0, "click": 2869, "clickRate": 11.0, "title": "현대백화점 울산 부티크 단독 혜택✨", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 1467, "msg": "부티크 리뉴얼 기념 특별 혜택\n 최대 2만원 상품권부터 럭키볼 이벤트까지"}, {"pos": 2, "clicks": 531, "msg": "미쉐린 2스타 셰프와 협업한\n 코스 메뉴 @파크하얏트부산"}, {"pos": 3, "clicks": 429, "msg": "오리지널 유저를 위한\n 인기 슬리브 팩, 특별한 혜택🎁"}], "btn1": 380, "btn2": 23, "share": null, "etc": 30, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["오리지널"], "flags": ["단독", "최대", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["단독"]}}, {"date": "2025-12-17", "year": 2025, "month": 12, "half": "2H", "time": "20시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "삼라 오리진 네쇼라", "categoryRaw": "쇼핑라이브", "send": 656789, "view": 366372, "viewRate": 56.0, "click": 34723, "clickRate": 9.0, "title": "삼라 오리진 패키지 단독 출시 라이브", "cta": "라이브 입장하기", "lists": [{"pos": 1, "clicks": 5939, "msg": "더 위켄드와의 특별한 콜라보!\n 삼라 오리진 런칭 라이브"}, {"pos": 2, "clicks": 2766, "msg": "네쏘 원더 아틀리에🎩\n @그랜드하얏트서울 JJ마호니스"}, {"pos": 3, "clicks": 4494, "msg": "미쉐린 1스타 손종원 셰프의 선택☕\n 프로페셔널 커피"}, {"pos": 4, "clicks": 8651, "msg": "SEVY와 함께한 뜨개질 키트🧵\n 사전 신청 이벤트"}, {"pos": 5, "clicks": 6841, "msg": "내일 20:30⚡\n 최대 12만원 할인과 증정 이벤트"}], "btn1": 5439, "btn2": 172, "share": null, "etc": 343, "class1": null, "class2": null, "kw": {"discounts": ["12만원할인"], "capsule": [], "flags": ["단독", "출시", "라이브", "증정", "내일", "최대", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["단독", "출시", "라이브"]}}, {"date": "2025-12-30", "year": 2025, "month": 12, "half": "2H", "time": "15시", "formatRaw": "와이드이미지", "format": "와이드형(이미지)", "campaign": "삼라 커피 런칭_IOS", "categoryRaw": "신제품 출시", "send": 232504, "view": 115407, "viewRate": 50.0, "click": 3838, "clickRate": 3.0, "title": "[NEW] 더 위켄드의 예술 여정을 담은 커피☕️​\n 음악과 커피 사이 강렬한 울림을 선사하는 삼라 오리진 컬렉션을 지금 바로 만나보세요!", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "더 위켄드와 네스프레소의 첫 만남\n 커피 한 모금에 영감을 느껴보세요"}], "btn1": 2524, "btn2": 36, "share": null, "etc": 124, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": [], "flags": ["NEW"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["NEW"]}}, {"date": "2025-12-30", "year": 2025, "month": 12, "half": "2H", "time": "15시", "formatRaw": "기본텍스트", "format": "텍스트형", "campaign": "삼라 커피 런칭_안드로이드", "categoryRaw": "신제품 출시", "send": 400834, "view": 238470, "viewRate": 59.0, "click": 13530, "clickRate": 6.0, "title": "[리미티드] 화제의 그 커피, 드디어 공식 홈페이지 출시✨​\n \n 더 위켄드와 네스프레소의 첫 만남으로 탄생한 삼라 오리진 컬렉션​을 지금 바로 만나보세요.\n \n ▶ 붉은 과실과 담백한 곡물의 하모니, 삼라 오리진 탄자니아 커피​\n ​▶ 감각적인 당신을 위한 삼라 오리진 리미티드 버츄오 팝+ 머신​\n ​▶ 시그니처 암하라어 로고를 담은 한정판 트래블 머그와 텀블러​", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "예술을 담은 커피 한 잔\n 삼라 오리진 컬렉션"}], "btn1": 12147, "btn2": 0, "share": 37, "etc": 0, "class1": null, "class2": null, "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "출시"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["한정", "출시"]}}, {"date": "2026-01-08", "year": 2026, "month": 1, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 팝 플러스", "categoryRaw": "신제품 출시, 프로모션", "send": 658732, "view": 362558, "viewRate": 55.0, "click": 31188, "clickRate": 9.0, "title": "NEW 버츄오 팝 플러스의 특별 할인", "cta": "지금 바로\n 11만원 할인 받기", "lists": [{"pos": 1, "clicks": 6879, "msg": "컬러는 취향대로,\n 레시피는 무한대로.\n 버츄오 팝 플러스"}, {"pos": 2, "clicks": 4056, "msg": "NEW 멜로지오 고✨\n 취향 따라 고르는 멜로지오 트리오"}, {"pos": 3, "clicks": 10472, "msg": "버츄오 유저를 위한\n 할인과 카푸치노컵 증정 이벤트☕️"}, {"pos": 4, "clicks": 2360, "msg": "올해 첫 시작을 여는\n 1월의 따뜻한 커피와 책 페어링"}], "btn1": 6767, "btn2": 203, "share": null, "etc": 337, "class1": "신제품", "class2": "신규 머신", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW", "증정", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW"]}}, {"date": "2026-01-12", "year": 2026, "month": 1, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 팝 플러스 네쇼라", "categoryRaw": "쇼핑라이브", "send": 655915, "view": 358685, "viewRate": 55.0, "click": 61794, "clickRate": 17.0, "title": "놓치면 안될 새해 특별 프로모션☀​", "cta": "최대 할인 받기", "lists": [{"pos": 1, "clicks": 6952, "msg": "새해 맞이 네쇼라 할인전\n 최대 14만원 할인&사은품 혜택"}, {"pos": 2, "clicks": 7965, "msg": "새해 맞이 신상 할인!\n 버츄오 팝+ 최대 50% 할인"}, {"pos": 3, "clicks": 8352, "msg": "멜로지오 트리오&트래블 머그\n 한정팩 20% 할인 특가"}, {"pos": 4, "clicks": 15770, "msg": "[40주년 감사제] 품절주의\n 인기 액세서리 파격 특가!"}, {"pos": 5, "clicks": 12263, "msg": "[리미티드] 돌아온 전설의 커피\n 카페 플로리안 재출시"}], "btn1": 9637, "btn2": 263, "share": null, "etc": 518, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": ["14만원할인", "20%할인", "50%할인", "최대50%"], "capsule": ["버츄오"], "flags": ["한정", "신상", "출시", "사은품", "최대", "프로모션", "재출시", "40주년"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["프로모션"]}}, {"date": "2026-01-30", "year": 2026, "month": 1, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "40주년 이벤트", "categoryRaw": "이벤트", "send": 652237, "view": 356265, "viewRate": 55.0, "click": 56661, "clickRate": 16.0, "title": "응답하라 1986💌네쏘 40주년!", "cta": "이벤트 참여하기", "lists": [{"pos": 1, "clicks": 5690, "msg": "여러분의 이야기를 들려주고\n 이번에만 만날 수 있는 선물을 받아보세요"}, {"pos": 2, "clicks": 20371, "msg": "오리지널 유저를 위한 단 3일✨\n 할인+쿠폰+페이 혜택"}, {"pos": 3, "clicks": 8825, "msg": "카페 대신 집에서 즐기는☕\n 홈카페 패키지 12만원 할인"}, {"pos": 4, "clicks": 11682, "msg": "미리 준비하는 설🎇\n 머신·캡슐·악세서리 풀코스 할인"}], "btn1": 9336, "btn2": 226, "share": null, "etc": 420, "class1": "기타", "class2": "브랜드 이벤트", "kw": {"discounts": ["12만원할인"], "capsule": ["오리지널"], "flags": ["쿠폰", "40주년"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["40주년"]}}, {"date": "2026-02-04", "year": 2026, "month": 2, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "설 특가 네쇼라", "categoryRaw": "쇼핑라이브", "send": 650302, "view": 354809, "viewRate": 55.0, "click": 60143, "clickRate": 17.0, "title": "단 80분, 파격적인 설 특가 라이브", "cta": "지금 할인 받기", "lists": [{"pos": 1, "clicks": 20441, "msg": "설날 맞이 특가 라이브\n 버츄오 팝+ 219,000 97,100"}, {"pos": 2, "clicks": 16272, "msg": "다시 돌아온 포미위크💗\n 커피 할인과 사은품 증정까지"}, {"pos": 3, "clicks": 3736, "msg": "[이벤트] 커피 스토리 사연📝\n 퍼스널 커피 세션 경품"}, {"pos": 4, "clicks": 3744, "msg": "[이벤트] 커피 스토리 사진📸\n 2월 NEW 커피 경품"}], "btn1": 14898, "btn2": 411, "share": null, "etc": 529, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["NEW", "라이브", "증정", "사은품", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["라이브"]}}, {"date": "2026-02-10", "year": 2026, "month": 2, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "발렌타인 선물", "categoryRaw": "재출시", "send": 648279, "view": 365535, "viewRate": 56.0, "click": 53375, "clickRate": 15.0, "title": "띵동! 발렌타인 선물이 도착했어요❣", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 7007, "msg": "화이트 초콜릿 &\n 스트로베리향 커피"}, {"pos": 2, "clicks": 7181, "msg": "달콤함의 정석, 스트로베리 콘파냐\n 부티크 시음 제공🍓"}, {"pos": 3, "clicks": 5767, "msg": "발렌타인 특가 라이브​\n 버츄오 팝+ 머신 50% 할인✨"}, {"pos": 4, "clicks": 10940, "msg": "마음 담아 엄선한\n 150개 한정 발렌타인 선물 세트🎁"}, {"pos": 5, "clicks": 14135, "msg": "커피의 품격, 하와이 코나\n 에스프레소 컵 증정 이벤트☕"}], "btn1": 7635, "btn2": 264, "share": null, "etc": 390, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": ["50%할인"], "capsule": ["버츄오"], "flags": ["한정", "라이브", "증정", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-02-24", "year": 2026, "month": 2, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 팝+ 프로모션", "categoryRaw": "프로모션", "send": 650647, "view": 360716, "viewRate": 55.0, "click": 30455, "clickRate": 8.0, "title": "올봄 핑크빛으로 물들이고 싶나요?💕", "cta": "할인 받기", "lists": [{"pos": 1, "clicks": 4843, "msg": "절대 놓치면 안될 프로모션\n 버츄오 팝 + 바로 11만원 할인"}, {"pos": 2, "clicks": 6804, "msg": "품절 전 서둘러야 할​\n 새학기 텀블러 20% 할인🥤​"}, {"pos": 3, "clicks": 10198, "msg": "내일까지 한정 혜택​\n 5천원 쿠폰 & 액세서리 증정🎁"}, {"pos": 4, "clicks": 2739, "msg": "사랑에 빠지고 싶은​\n 2월의 커피와 도서 이벤트📕​"}, {"pos": 5, "clicks": 1276, "msg": "[초대장] 참여형 북토크\n 최인아책방과의 마지막 이야기​"}], "btn1": 4081, "btn2": 150, "share": 1, "etc": 294, "class1": "프로모션", "class2": "머신 프로모션", "kw": {"discounts": ["11만원할인", "20%할인"], "capsule": ["버츄오"], "flags": ["한정", "쿠폰", "증정", "마지막", "내일", "프로모션", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-03-04", "year": 2026, "month": 3, "half": "1H", "time": "19시", "formatRaw": "와이드이미지", "format": "와이드형(이미지)", "campaign": "NEW 버츄오 업 런칭 라이브", "categoryRaw": "쇼핑라이브", "send": 671851, "view": 360430, "viewRate": 54.0, "click": 26857, "clickRate": 7.0, "title": "[단 1시간] NEW 버츄오 업 출시🎉​\n 라이브에서만 선보이는 머신 특가와 선착순 바리스타 레시피 컵 증정 베네핏을 놓치지 마세요!", "cta": "", "lists": [{"pos": 1, "clicks": null, "msg": "NEW 버츄오 업 런칭 라이브\n 라이브 특가 329,000 → 214,100"}], "btn1": 11722, "btn2": 640, "share": null, "etc": 488, "class1": "신제품", "class2": "신규 머신", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["선착순", "NEW", "출시", "라이브", "증정"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": ["선착순", "NEW", "출시", "라이브", "증정"]}}, {"date": "2026-03-16", "year": 2026, "month": 3, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "시즌 한정 피스타치오 바닐라향 출시", "categoryRaw": "재출시", "send": 705213, "view": 379642, "viewRate": 54.0, "click": 31726, "clickRate": 8.0, "title": "돌아온 피스타치오의 계절💚", "cta": "지금 바로 만나기", "lists": [{"pos": 1, "clicks": 8486, "msg": "피스타치오 바닐라향 출시\n 고소한 피스타치오와 크리미한 바닐라향의 조화"}, {"pos": 2, "clicks": 4214, "msg": "새로운 시작 3월🌱\n 여러분을 응원하는 커피&책 이벤트"}, {"pos": 3, "clicks": 4429, "msg": "카카오 쇼핑 페스타🔥\n 다신 없을 마지막 버츄오 혜택가"}, {"pos": 4, "clicks": 4166, "msg": "고소함과 부드러움의 끝😋\n 이달의 부티크 레시피 시음"}, {"pos": 5, "clicks": 2566, "msg": "네스프레소와 몽키 47🍹\n 커피 칵테일 클래스 모집"}], "btn1": 7224, "btn2": 222, "share": null, "etc": 350, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["출시", "마지막", "이벤트"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-03-25", "year": 2026, "month": 3, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 플러스 크롬 카쇼라", "categoryRaw": "쇼핑라이브", "send": 699107, "view": 370609, "viewRate": 53.0, "click": 26422, "clickRate": 7.0, "title": "넘치는 혜택, 네쏘 기분 좋은가봄🌸", "cta": "지금 할인 받기", "lists": [{"pos": 1, "clicks": 7467, "msg": "단 하루, 최대 특가 라이브\n 버츄오 플러스 크롬 349,000 138,760"}, {"pos": 2, "clicks": 3816, "msg": "화사한 봄을 위한\n 버츄오 팝+ 핑크 11만원 할인💝"}, {"pos": 3, "clicks": 4682, "msg": "감각적인 홈카페 끝판왕\n 차원이 다른 메종 컬렉션☕"}, {"pos": 4, "clicks": 3704, "msg": "따뜻한 날씨를 위한 준비\n #아라모드 알아 모두?😉"}], "btn1": 6155, "btn2": 201, "share": null, "etc": 323, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": ["11만원할인"], "capsule": ["버츄오"], "flags": ["라이브", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-04-02", "year": 2026, "month": 4, "half": "1H", "time": "15시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "블루보틀 볼드 블렌드 출시", "categoryRaw": "신제품 출시", "send": 694122, "view": 377226, "viewRate": 54.0, "click": 49302, "clickRate": 13.0, "title": "NEW 블루보틀 볼드 블렌드💙", "cta": "", "lists": [{"pos": 1, "clicks": 13440, "msg": "THE NEW BOLD STANDARD\n 버츄오 블루보틀 볼드 블렌드"}, {"pos": 2, "clicks": 11269, "msg": "[시즌한정] 블보로치노 세트\n 17% 할인과 선물까지🎁"}, {"pos": 3, "clicks": 4859, "msg": "[클래스신청] 버츄오와의\n 첫 만남은 너무 즐거워🎵"}, {"pos": 4, "clicks": 10015, "msg": "[봄맞이특가] 산뜻한 아이스커피\n 최대 15% 할인🌸"}], "btn1": 8944, "btn2": 283, "share": null, "etc": 393, "class1": "신제품", "class2": "블루보틀 커피", "kw": {"discounts": ["15%할인", "17%할인", "최대15%"], "capsule": ["버츄오"], "flags": ["한정", "NEW", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["NEW"]}}, {"date": "2026-04-14", "year": 2026, "month": 4, "half": "1H", "time": "20시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "NEW 버츄오 캠페인", "categoryRaw": "버츄오 월드 캠페인", "send": 690197, "view": 369391, "viewRate": 54.0, "click": 43964, "clickRate": 12.0, "title": "한 번의 터치, 새로운 커피 세계🌏", "cta": "", "lists": [{"pos": 1, "clicks": 4236, "msg": "영상"}, {"pos": 2, "clicks": 12753, "msg": "신규 커피 출시🪻\n 프렌치 라벤더가 선사한 봄날의 여유"}, {"pos": 3, "clicks": 9824, "msg": "오늘 출시한 머신과 커피🔥\n 최대 14만원 할인 라이브"}, {"pos": 4, "clicks": 8392, "msg": "기간 한정 특별 혜택💝\n 응모 고객 15만원 캐시백"}], "btn1": 8024, "btn2": 204, "share": null, "etc": 438, "class1": "신제품", "class2": "신규 머신", "kw": {"discounts": ["14만원할인"], "capsule": [], "flags": ["한정", "출시", "라이브", "캐시백", "오늘", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-04-22", "year": 2026, "month": 4, "half": "1H", "time": "17시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "버츄오 월드 팝업", "categoryRaw": "버츄오 팝업", "send": 686699, "view": 374319, "viewRate": 55.0, "click": 31730, "clickRate": 8.0, "title": "버츄오 월드 팝업 초대장💌", "cta": "자세히 보기", "lists": [{"pos": 1, "clicks": 8657, "msg": "한 번의 터치로 열리는 새로운 세계,\n VERTUO WORLD"}, {"pos": 2, "clicks": 5160, "msg": "오래 남는 아이코닉한 디자인​\n 시그니쳐 컬렉션 출시💕"}, {"pos": 3, "clicks": 7536, "msg": "버츄오 머신 7만원대\n 기프트까지 주는 특가 라이브🎁"}, {"pos": 4, "clicks": 2699, "msg": "월 2만원대부터 즐기는​\n 프로페셔널 머신 렌탈 서비스✨"}], "btn1": 7018, "btn2": 243, "share": null, "etc": 330, "class1": "기타", "class2": "팝업", "kw": {"discounts": [], "capsule": ["버츄오"], "flags": ["출시", "라이브"]}, "kwTitle": {"discounts": [], "capsule": ["버츄오"], "flags": []}}, {"date": "2026-05-07", "year": 2026, "month": 5, "half": "1H", "time": "19시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "가정의 달 네쇼라", "categoryRaw": "쇼핑라이브", "send": 684447, "view": 388818, "viewRate": 57.0, "click": 66673, "clickRate": 17.0, "title": "[안내] 선물 도착 예정입니다🎁", "cta": "혜택 확인하기", "lists": [{"pos": 1, "clicks": 16119, "msg": "가정의 달, 선물처럼 찾아온 혜택\n 블루보틀 커피 패키지 20% 할인"}, {"pos": 2, "clicks": 8596, "msg": "[13만원 할인]\n 버츄오 업, 효도 레벨업하기💐"}, {"pos": 3, "clicks": 27304, "msg": "[최대 14% 할인]\n 단 4일간 커피 할인받기💝"}], "btn1": 13370, "btn2": 423, "share": null, "etc": 565, "class1": "프로모션", "class2": "라이브", "kw": {"discounts": ["13만원할인", "14%할인", "20%할인", "최대14%"], "capsule": ["버츄오"], "flags": ["최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": []}}, {"date": "2026-05-20", "year": 2026, "month": 5, "half": "1H", "time": "20시", "formatRaw": "와이드리스트", "format": "와이드형(리스트)", "campaign": "썸머 LE 커피 출시", "categoryRaw": "신제품 출시", "send": 698968, "view": 367917, "viewRate": 53.0, "click": 53833, "clickRate": 15.0, "title": "올해 여름 시즌 한정 커피는?🤫", "cta": "지금 보러 가기", "lists": [{"pos": 1, "clicks": 12058, "msg": "생기 가득한 신상 커피 2종 출시!"}, {"pos": 2, "clicks": 12242, "msg": "선물이 쏟아지는 라이브​\n 선착순 캡슐보관함+머그컵 증정"}, {"pos": 3, "clicks": 13921, "msg": "130 커피 캡슐 구매 시​\n 시원한 유자 쿨러백 증정"}, {"pos": 4, "clicks": 6006, "msg": "커피 패키지 최대 14% 할인\n 카카오페이 7% 할인까지"}], "btn1": 8745, "btn2": 298, "share": null, "etc": 468, "class1": "신제품", "class2": "LE커피", "kw": {"discounts": ["14%할인", "7%할인", "최대14%"], "capsule": [], "flags": ["한정", "선착순", "신상", "출시", "라이브", "증정", "최대"]}, "kwTitle": {"discounts": [], "capsule": [], "flags": ["한정"]}}];
+</script>
+<script>
+/* ============ Nespresso Kakao Push Analysis ============ */
+const GOLD='#c9a24b', GOLD2='#e3c577', GREY='#8a7d6f', GREEN='#7bbf8f', RED='#e08a7a', BLUE='#7aa7d8';
+const fmtN=n=>n==null?'–':Math.round(n).toLocaleString('ko-KR');
+const fmtP=n=>n==null?'–':n.toFixed(n<10?1:0)+'%';
+const fmtPP=n=>(n>0?'+':'')+n.toFixed(1)+'%p';
+const avg=(arr,f)=>{const v=arr.map(f).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+const sum=(arr,f)=>arr.reduce((a,b)=>a+(f(b)||0),0);
+
+const P26=DATA.filter(d=>d.year===2026&&d.half==='1H');
+const P25=DATA.filter(d=>d.year===2025&&d.half==='1H');
+const pget=p=>p==='all'?DATA:p==='2025-1H'?P25:p==='2026-1H'?P26:DATA.filter(d=>d.year+'-'+d.half===p);
+
+document.getElementById('tagCount').textContent=DATA.length+'건 발송 (2025.01~2026.05)';
+
+/* Chart.js global */
+if(window.Chart){
+  Chart.defaults.color='#a99e92'; Chart.defaults.borderColor='#37302a';
+  Chart.defaults.font.family="'Pretendard','Malgun Gothic',sans-serif";
+  Chart.defaults.font.size=12;
+}
+const yoyClass=d=>d>0.05?'up':d<-0.05?'down':'flat';
+const arrow=d=>d>0.05?'▲':d<-0.05?'▼':'■';
+
+/* ===== 01 OVERVIEW ===== */
+function overview(){
+  const cards=[
+    {lbl:'발송 메시지 수',v26:P26.length,v25:P25.length,fmt:v=>v+'건',pp:false},
+    {lbl:'평균 열람률',v26:avg(P26,d=>d.viewRate),v25:avg(P25,d=>d.viewRate),fmt:fmtP,pp:true},
+    {lbl:'평균 클릭률',v26:avg(P26,d=>d.clickRate),v25:avg(P25,d=>d.clickRate),fmt:fmtP,pp:true},
+    {lbl:'평균 실열람자',v26:avg(P26,d=>d.view),v25:avg(P25,d=>d.view),fmt:fmtN,pp:false},
+  ];
+  document.getElementById('kpiCards').innerHTML=cards.map(c=>{
+    let yoy,cls;
+    if(c.pp){const d=c.v26-c.v25;yoy=fmtPP(d);cls=yoyClass(d);}
+    else{const d=(c.v26-c.v25)/c.v25*100;yoy=(d>0?'+':'')+d.toFixed(0)+'%';cls=yoyClass(d);}
+    return `<div class="card kpi"><div class="lbl">${c.lbl}</div>
+      <div class="val">${c.fmt(c.v26)}</div>
+      <div class="yoy ${cls}">${arrow(c.pp?c.v26-c.v25:c.v26-c.v25)} ${yoy} <span class="prev">vs ${c.fmt(c.v25)} (2025 1H)</span></div></div>`;
+  }).join('');
+
+  const months=[1,2,3,4,5,6];
+  const byM=(p,m,f)=>avg(p.filter(d=>d.month===m),f);
+  new Chart(document.getElementById('trendChart'),{type:'line',
+    data:{labels:months.map(m=>m+'월'),datasets:[
+      {label:'열람률 26',data:months.map(m=>byM(P26,m,d=>d.viewRate)),borderColor:GOLD,backgroundColor:GOLD,tension:.3,spanGaps:true},
+      {label:'열람률 25',data:months.map(m=>byM(P25,m,d=>d.viewRate)),borderColor:GREY,borderDash:[4,3],tension:.3,spanGaps:true},
+      {label:'클릭률 26',data:months.map(m=>byM(P26,m,d=>d.clickRate)),borderColor:GOLD2,tension:.3,spanGaps:true,yAxisID:'y2'},
+      {label:'클릭률 25',data:months.map(m=>byM(P25,m,d=>d.clickRate)),borderColor:BLUE,borderDash:[4,3],tension:.3,spanGaps:true,yAxisID:'y2'},
+    ]},
+    options:{maintainAspectRatio:false,interaction:{mode:'index'},
+      scales:{y:{title:{display:true,text:'열람률'},ticks:{callback:v=>v+'%'},min:40,max:65},
+        y2:{position:'right',title:{display:true,text:'클릭률'},ticks:{callback:v=>v+'%'},grid:{display:false},min:0,max:25}},
+      plugins:{legend:{labels:{boxWidth:12,usePointStyle:true}}}}});
+
+  new Chart(document.getElementById('reachChart'),{type:'bar',
+    data:{labels:months.map(m=>m+'월'),datasets:[
+      {label:'발송수 26',data:months.map(m=>byM(P26,m,d=>d.send)),backgroundColor:'rgba(201,162,75,.85)'},
+      {label:'발송수 25',data:months.map(m=>byM(P25,m,d=>d.send)),backgroundColor:'rgba(138,125,111,.6)'},
+      {label:'열람자 26',type:'line',data:months.map(m=>byM(P26,m,d=>d.view)),borderColor:GREEN,tension:.3,spanGaps:true},
+      {label:'열람자 25',type:'line',data:months.map(m=>byM(P25,m,d=>d.view)),borderColor:'#5a8c6a',borderDash:[4,3],tension:.3,spanGaps:true},
+    ]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>(v/1000)+'k'}}},
+      plugins:{legend:{labels:{boxWidth:12,usePointStyle:true}}}}});
+
+  const vd=avg(P26,d=>d.viewRate)-avg(P25,d=>d.viewRate);
+  const cd=avg(P26,d=>d.clickRate)-avg(P25,d=>d.clickRate);
+  const sendUp=(avg(P26,d=>d.send)/avg(P25,d=>d.send)-1)*100;
+  document.getElementById('ovCallout').innerHTML=
+    `<b>요약.</b> 친구 수 증가로 발송 모수는 전년比 <b>약 ${sendUp.toFixed(0)}% 확대</b>됐지만, 평균 열람률은 ${fmtPP(vd)}로 ${vd<0?'소폭 하락':'유지'}했습니다. 모수가 커질수록 신규 유입 유저의 관심을 끌어내는 타이틀 설계가 중요해집니다. 평균 클릭률은 ${fmtPP(cd)} 변화 — 베네핏 중심 리스트 구성의 영향을 카테고리·리스트 분석에서 확인하세요.`;
+}
+
+/* ===== 02 CATEGORY ===== */
+function category(){
+  const cls=['신제품','프로모션','기타'];
+  new Chart(document.getElementById('catChart'),{type:'bar',
+    data:{labels:cls,datasets:[
+      {label:'클릭률 26',data:cls.map(c=>avg(P26.filter(d=>d.class1===c),d=>d.clickRate)),backgroundColor:GOLD},
+      {label:'클릭률 25',data:cls.map(c=>avg(P25.filter(d=>d.class1===c),d=>d.clickRate)),backgroundColor:'rgba(138,125,111,.6)'},
+    ]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>v+'%'}}},
+      plugins:{legend:{labels:{boxWidth:12}}}}});
+
+  // subclass table
+  const order=[['신제품','LE커피'],['신제품','블루보틀 커피'],['신제품','신규 머신'],
+    ['프로모션','라이브'],['프로모션','커피 프로모션'],['프로모션','머신 프로모션'],['프로모션','GWP 프로모션'],
+    ['기타','부티크'],['기타','팝업'],['기타','환경'],['기타','브랜드 이벤트'],['기타','캠페인 런칭']];
+  let cur='';let rows='<tr><th>분류</th><th>건수<br>26·25</th><th>열람률 26</th><th>클릭률 26</th><th>클릭률 25</th><th>YoY</th></tr>';
+  order.forEach(([c1,c2])=>{
+    const a26=P26.filter(d=>d.class1===c1&&d.class2===c2),a25=P25.filter(d=>d.class1===c1&&d.class2===c2);
+    if(!a26.length&&!a25.length)return;
+    if(c1!==cur){rows+=`<tr><td colspan="6" style="color:var(--gold);font-weight:700;font-size:12px;background:rgba(201,162,75,.05)">${c1}</td></tr>`;cur=c1;}
+    const cr26=avg(a26,d=>d.clickRate),cr25=avg(a25,d=>d.clickRate);
+    const yoy=(cr26!=null&&cr25!=null)?cr26-cr25:null;
+    rows+=`<tr><td>&nbsp;&nbsp;${c2}</td><td class="num">${a26.length}·${a25.length}</td>
+      <td class="num">${fmtP(avg(a26,d=>d.viewRate))}</td><td class="num">${fmtP(cr26)}</td>
+      <td class="num">${fmtP(cr25)}</td><td class="num ${yoy==null?'':yoy>=0?'pos':'neg'}">${yoy==null?'–':fmtPP(yoy)}</td></tr>`;
+  });
+  document.getElementById('subTable').innerHTML=rows;
+
+  // callout
+  const np26=avg(P26.filter(d=>d.class1==='신제품'),d=>d.clickRate);
+  const pr26=avg(P26.filter(d=>d.class1==='프로모션'),d=>d.clickRate);
+  const live26=avg(P26.filter(d=>d.class2==='라이브'),d=>d.clickRate);
+  const live25=avg(P25.filter(d=>d.class2==='라이브'),d=>d.clickRate);
+  document.getElementById('catCallout').innerHTML=
+    `<b>해석.</b> 2026 1H 클릭률은 <b>프로모션(${fmtP(pr26)})</b>이 <b>신제품(${fmtP(np26)})</b>보다 높습니다 — 즉각적 혜택이 클릭을 견인합니다. 특히 <b>라이브</b> 메시지가 ${fmtP(live26)}로 전년(${fmtP(live25)}) 대비 ${fmtPP(live26-live25)} 변화하며 여전히 최상위 클릭 동력입니다. 반면 신제품은 열람(관심)은 끌지만 단독 소개형일 경우 클릭 전환이 약해, 타이틀에 구체 혜택을 병기할 필요가 있습니다.`;
+
+  // class note
+  const note=DATA.filter(d=>d.class1).sort((a,b)=>a.date<b.date?-1:1)
+    .map(d=>`${d.date} · ${d.campaign||d.categoryRaw} → <b>${d.class1}/${d.class2}</b>`).join('<br>');
+  document.getElementById('classNote').innerHTML='메시지별 적용 분류 (캠페인명·카테고리·타이틀 기반):<br><br>'+note;
+}
+
+/* ===== 03 TITLE ===== */
+let tState={p:'2026-1H',m:'viewRate'};
+function kwChips(d){
+  let s='';
+  d.kwTitle.discounts.forEach(x=>s+=`<span class="chip dc">${x}</span>`);
+  d.kwTitle.capsule.forEach(x=>s+=`<span class="chip ${x==='버츄오'?'nv':'or'}">${x}</span>`);
+  ['한정','선착순','단독','NEW','출시','라이브','역대','마지막','쿠폰','증정'].forEach(f=>{if(d.kwTitle.flags.includes(f))s+=`<span class="chip">${f}</span>`;});
+  return s||'<span class="mini">–</span>';
+}
+function titleTables(){
+  const pool=pget(tState.p).filter(d=>d[tState.m]!=null&&d.title);
+  const sorted=[...pool].sort((a,b)=>b[tState.m]-a[tState.m]);
+  const mk=arr=>'<tr><th>타이틀</th><th>열람</th><th>클릭</th><th>키워드</th></tr>'+arr.map(d=>
+    `<tr><td class="ttl">${d.title}<div class="mini">${d.date} · ${d.class1||'-'}/${d.class2||'-'}</div></td>
+     <td class="num">${fmtP(d.viewRate)}</td><td class="num">${fmtP(d.clickRate)}</td><td>${kwChips(d)}</td></tr>`).join('');
+  document.getElementById('topTable').innerHTML=mk(sorted.slice(0,5));
+  document.getElementById('lowTable').innerHTML=mk(sorted.slice(-5).reverse());
+  const mlabel=tState.m==='viewRate'?'열람률':'클릭률';
+  document.getElementById('topDesc').textContent=`${tState.p.replace('-',' ')} · ${mlabel} 상위`;
+  document.getElementById('lowDesc').textContent=`${tState.p.replace('-',' ')} · ${mlabel} 하위`;
+}
+function keywordTable(){
+  const base=P26;
+  const groups=[
+    ['구체적 할인률 명시',d=>d.kwTitle.discounts.length>0],
+    ['버츄오 언급',d=>d.kwTitle.capsule.includes('버츄오')],
+    ['오리지널 언급',d=>d.kwTitle.capsule.includes('오리지널')],
+    ['한정·선착순',d=>d.kwTitle.flags.some(f=>['한정','선착순','단독'].includes(f))],
+    ['NEW·출시(신제품)',d=>d.kwTitle.flags.some(f=>['NEW','출시'].includes(f))],
+    ['라이브',d=>d.kwTitle.flags.includes('라이브')],
+  ];
+  const ov=avg(base,d=>d.viewRate),oc=avg(base,d=>d.clickRate);
+  let rows='<tr><th>타이틀 키워드</th><th>건수</th><th>열람률</th><th>클릭률</th><th>vs 전체</th></tr>';
+  rows+=`<tr><td><b>2026 1H 전체</b></td><td class="num">${base.length}</td><td class="num">${fmtP(ov)}</td><td class="num">${fmtP(oc)}</td><td class="num mini">기준</td></tr>`;
+  groups.forEach(([n,f])=>{
+    const a=base.filter(f);if(!a.length){rows+=`<tr><td>${n}</td><td class="num">0</td><td>–</td><td>–</td><td>–</td></tr>`;return;}
+    const c=avg(a,d=>d.clickRate),v=avg(a,d=>d.viewRate);const dd=c-oc;
+    rows+=`<tr><td>${n}</td><td class="num">${a.length}</td><td class="num">${fmtP(v)}</td><td class="num">${fmtP(c)}</td><td class="num ${dd>=0?'pos':'neg'}">${fmtPP(dd)}</td></tr>`;
+  });
+  document.getElementById('kwTable').innerHTML=rows;
+}
+function angleTable(){
+  const angles=[['프로모션','라이브','라이브(쇼핑라이브)'],['신제품','블루보틀 커피','블루보틀 신제품'],
+    ['신제품','LE커피','시즌·LE 커피'],['신제품','신규 머신','신규 머신'],['프로모션','머신 프로모션','머신 프로모션']];
+  let rows='<tr><th>반복 앵글</th><th>건수<br>26·25</th><th>열람률<br>26→25</th><th>클릭률<br>26→25</th><th>클릭 YoY</th></tr>';
+  angles.forEach(([c1,c2,name])=>{
+    const a26=P26.filter(d=>d.class1===c1&&d.class2===c2),a25=P25.filter(d=>d.class1===c1&&d.class2===c2);
+    const c26=avg(a26,d=>d.clickRate),c25=avg(a25,d=>d.clickRate);
+    const yoy=(c26!=null&&c25!=null)?c26-c25:null;
+    rows+=`<tr><td>${name}</td><td class="num">${a26.length}·${a25.length}</td>
+      <td class="num">${fmtP(avg(a26,d=>d.viewRate))} → ${fmtP(avg(a25,d=>d.viewRate))}</td>
+      <td class="num">${fmtP(c26)} → ${fmtP(c25)}</td>
+      <td class="num ${yoy==null?'':yoy>=0?'pos':'neg'}">${yoy==null?'–':fmtPP(yoy)}</td></tr>`;
+  });
+  document.getElementById('angleTable').innerHTML=rows;
+}
+function titleCallout(){
+  const d26=DATA.filter(d=>d.year===2026&&d.half==='1H'&&d.kwTitle.discounts.length>0).length;
+  const allD=DATA.filter(d=>d.kwTitle.discounts.length>0),allND=DATA.filter(d=>d.kwTitle.discounts.length===0);
+  const nv=P26.filter(d=>d.kwTitle.capsule.includes('버츄오')).length, or=P26.filter(d=>d.kwTitle.capsule.includes('오리지널')).length;
+  document.getElementById('titleCallout').innerHTML=
+    `<b>해석.</b> 2026 1H 타이틀은 구체적 할인률(최대 OO%·OO만원)을 <b>타이틀이 아닌 리스트로 이동</b>시켰습니다 — 타이틀 내 할인률 명시 ${d26}건. 타이틀은 호기심·베네핏 후킹에 집중하고, 수치 혜택은 리스트에서 전달하는 구조입니다. 전 기간 기준으로는 타이틀에 할인률을 직접 넣은 메시지의 평균 클릭률(${fmtP(avg(allD,d=>d.clickRate))})이 미명시(${fmtP(avg(allND,d=>d.clickRate))})보다 높아, <b>핵심 프로모션은 타이틀에 수치를 노출하는 편이 클릭에 유리</b>합니다. 열람률 상·하위를 보면 <b>'한정·단독·선착순'</b> 등 희소성·긴급성 키워드가 상위에, 추상적 브랜드 슬로건 타이틀이 하위에 분포합니다. 캡슐 형태는 <span class="chip nv">버츄오</span>(${nv}건)가 <span class="chip or">오리지널</span>(${or}건)보다 압도적으로 많아, 오리지널 유저 대상 타이틀은 별도 설계 여지가 있습니다.`;
+}
+function bindTitle(){
+  document.querySelectorAll('#titlePeriod button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#titlePeriod button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tState.p=b.dataset.p;titleTables();});
+  document.querySelectorAll('#titleMetric button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#titleMetric button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tState.m=b.dataset.m;titleTables();});
+  titleTables();keywordTable();angleTable();titleCallout();
+}
+
+/* ===== 04 LIST ===== */
+function listAnalysis(){
+  const wide=DATA.filter(d=>d.formatRaw==='와이드리스트');
+  const posClicks=[[],[],[],[],[]],posShare=[[],[],[],[],[]],posCnt=[0,0,0,0,0];
+  wide.forEach(d=>{
+    const tot=sum(d.lists,l=>l.clicks);
+    d.lists.forEach(l=>{if(l.clicks!=null){posClicks[l.pos-1].push(l.clicks);posCnt[l.pos-1]++;if(tot>0)posShare[l.pos-1].push(l.clicks/tot*100);}});
+  });
+  const shareAvg=posShare.map(a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0);
+  const clickAvg=posClicks.map(a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0);
+  new Chart(document.getElementById('listChart'),{type:'bar',
+    data:{labels:['리스트1','리스트2','리스트3','리스트4','리스트5'],datasets:[
+      {label:'평균 클릭 점유율(%)',data:shareAvg,backgroundColor:[GOLD,GOLD,'rgba(201,162,75,.55)','rgba(201,162,75,.4)','rgba(201,162,75,.3)']}]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:false}}}});
+
+  let rows='<tr><th>위치</th><th>노출 메시지수</th><th>평균 클릭수</th><th>평균 점유율</th></tr>';
+  for(let i=0;i<5;i++)rows+=`<tr><td>리스트 ${i+1}</td><td class="num">${posCnt[i]}</td><td class="num">${fmtN(clickAvg[i])}</td><td class="num">${shareAvg[i].toFixed(1)}%</td></tr>`;
+  document.getElementById('listTable').innerHTML=rows;
+
+  // deal position
+  const dealPos=[[],[],[],[],[]];
+  wide.forEach(d=>d.lists.forEach(l=>{if(l.clicks!=null&&/할인|특가|%/.test(l.msg))dealPos[l.pos-1].push(l.clicks);}));
+  let dr='<tr><th>리스트 위치</th><th>건수</th><th>평균 클릭수</th></tr>';
+  for(let i=0;i<5;i++){const a=dealPos[i];dr+=`<tr><td>리스트 ${i+1}</td><td class="num">${a.length}</td><td class="num">${a.length?fmtN(a.reduce((x,y)=>x+y,0)/a.length):'–'}</td></tr>`;}
+  document.getElementById('dealPosTable').innerHTML=dr;
+
+  // topic
+  const topics=[['라이브',/라이브/],['커피 할인·특가',/할인|특가/],['증정·사은품·선물(GWP)',/증정|사은품|선물|기프트|쿠폰/],
+    ['신제품·출시',/출시|NEW|신상|신규/],['이달의 커피·도서',/이달의|도서|책|레시피/],['환경·재활용',/재활용|환경|새가버치|지구/]];
+  let tr='<tr><th>리스트 소재</th><th>건수</th><th>평균 클릭수</th></tr>';
+  topics.forEach(([n,re])=>{
+    const a=[];wide.forEach(d=>d.lists.forEach(l=>{if(l.clicks!=null&&re.test(l.msg))a.push(l.clicks);}));
+    tr+=`<tr><td>${n}</td><td class="num">${a.length}</td><td class="num">${a.length?fmtN(a.reduce((x,y)=>x+y,0)/a.length):'–'}</td></tr>`;
+  });
+  document.getElementById('listTopicTable').innerHTML=tr;
+
+  document.getElementById('listCallout').innerHTML=
+    `<b>해석.</b> 리스트 클릭은 <b>상단(리스트1~2)에 집중</b>되며 평균 점유율 합이 절반을 넘습니다 — 메인 베네핏은 반드시 1~2번 위치에 배치해야 합니다. 다만 <b>'할인·특가' 소재는 위치가 3~4번이어도 높은 절대 클릭</b>을 유지하는 경향이 있어, 강한 혜택은 하단에서도 작동합니다. 반대로 '이달의 커피·도서' 같은 브랜딩 소재는 상단에 둬도 클릭 기여가 낮아 하단 배치가 효율적입니다.`;
+}
+
+/* ===== 05 FORMAT ===== */
+function formatAnalysis(){
+  const fmts=[...new Set(DATA.map(d=>d.format))];
+  const present=fmts.filter(f=>P26.some(d=>d.format===f)||P25.some(d=>d.format===f));
+  new Chart(document.getElementById('fmtChart'),{type:'bar',
+    data:{labels:present,datasets:[
+      {label:'클릭률 26',data:present.map(f=>avg(P26.filter(d=>d.format===f),d=>d.clickRate)),backgroundColor:GOLD},
+      {label:'클릭률 25',data:present.map(f=>avg(P25.filter(d=>d.format===f),d=>d.clickRate)),backgroundColor:'rgba(138,125,111,.6)'},
+    ]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>v+'%'}}},plugins:{legend:{labels:{boxWidth:12}}}}});
+
+  let rows='<tr><th>유형</th><th>건수 26·25</th><th>열람률 26</th><th>클릭률 26</th><th>열람률 25</th><th>클릭률 25</th></tr>';
+  present.forEach(f=>{
+    const a26=P26.filter(d=>d.format===f),a25=P25.filter(d=>d.format===f);
+    rows+=`<tr><td>${f}</td><td class="num">${a26.length}·${a25.length}</td>
+      <td class="num">${fmtP(avg(a26,d=>d.viewRate))}</td><td class="num">${fmtP(avg(a26,d=>d.clickRate))}</td>
+      <td class="num">${fmtP(avg(a25,d=>d.viewRate))}</td><td class="num">${fmtP(avg(a25,d=>d.clickRate))}</td></tr>`;
+  });
+  document.getElementById('fmtTable').innerHTML=rows;
+
+  const wl=avg(P26.filter(d=>d.formatRaw==='와이드리스트'),d=>d.clickRate);
+  const wi=avg(P26.filter(d=>d.formatRaw==='와이드이미지'),d=>d.clickRate);
+  document.getElementById('fmtCallout').innerHTML=
+    `<b>해석.</b> 발송의 대부분은 <b>와이드 리스트형</b>으로, 다중 베네핏을 한 번에 노출해 클릭률(${fmtP(wl)})이 안정적입니다. <b>와이드 이미지/텍스트형</b>은 단일 메시지라 열람은 받아도 클릭 전환이 낮은 편입니다. 신제품 단독 소개는 이미지형, 혜택이 여러 개인 프로모션은 리스트형이 유리합니다.`;
+}
+
+/* ===== 06 INSIGHTS ===== */
+function insights(){
+  const finds=[
+    ['프로모션이 클릭을, 신제품이 열람을 견인','라이브·커피 프로모션은 클릭률 15%+, 신제품은 열람률은 높지만 단독 소개 시 클릭 전환 약함.'],
+    ['모수는 커졌지만 열람률은 정체','친구 수 확대(발송 +'+((avg(P26,d=>d.send)/avg(P25,d=>d.send)-1)*100).toFixed(0)+'%)에도 열람률은 전년과 유사 — 신규 유저 관심 환기 필요.'],
+    ['구체적 할인률 타이틀이 효과적','"최대 OO%·OO만원" 명시 시 클릭률 상승. 추상적 브랜드 슬로건 타이틀은 열람률 하위.'],
+    ['리스트 1~2번에 클릭 집중','상단 2개 위치가 클릭 점유율의 과반. 핵심 베네핏은 무조건 상단 배치.'],
+    ['버츄오 편중, 오리지널 소구 약함','타이틀 캡슐 언급이 버츄오에 집중 — 오리지널 유저 대상 별도 메시지 설계 여지.'],
+  ];
+  const recos=[
+    ['타이틀 공식화','[제품/시즌] + [구체 할인률·한정] + [긴급성] 구조를 기본 템플릿으로. 추상 슬로건 단독 사용 지양.'],
+    ['신제품 메시지에 혜택 병기','신제품 출시 타이틀에도 "최대 OO% 할인/선착순 증정"을 함께 노출해 클릭 전환 보강.'],
+    ['리스트 배치 룰','1~2번=핵심 혜택(할인/라이브), 3~4번=서브 혜택, 5번=브랜딩·이달의 커피로 고정.'],
+    ['라이브 소재 차별화','반복되는 라이브 혜택의 신선도 하락 대비 — 시즌 훅·한정 수량·게스트 등 변주 강화.'],
+    ['오리지널 타깃 캠페인','오리지널 유저 전용 할인/타이틀을 분기 1회 이상 편성해 캡슐 균형 확보.'],
+  ];
+  const li=(t,m)=>`<li><span class="h">${t}</span><br><span class="m">${m}</span></li>`;
+  document.getElementById('findList').innerHTML=finds.map(x=>li(...x)).join('');
+  document.getElementById('recoList').innerHTML=recos.map(x=>li(...x)).join('');
+}
+
+/* ===== 07 DATA TABLE ===== */
+let dSort={k:'date',dir:-1};
+function dataTable(){
+  const fmtSel=document.getElementById('fFmt');
+  [...new Set(DATA.map(d=>d.format))].forEach(f=>{const o=document.createElement('option');o.textContent=f;fmtSel.appendChild(o);});
+  const cols=[['date','날짜'],['format','유형'],['campaign','캠페인'],['class1','대분류'],['class2','소분류'],
+    ['title','타이틀'],['send','발송'],['viewRate','열람률'],['clickRate','클릭률']];
+  function render(){
+    const fh=document.getElementById('fHalf').value,fc=document.getElementById('fClass').value,
+      ff=document.getElementById('fFmt').value,fs=document.getElementById('fSearch').value.trim();
+    let rows=DATA.filter(d=>(!fh||d.year+'-'+d.half===fh)&&(!fc||d.class1===fc)&&(!ff||d.format===ff)&&
+      (!fs||(d.title+d.campaign).includes(fs)));
+    rows.sort((a,b)=>{const x=a[dSort.k],y=b[dSort.k];return (x<y?-1:x>y?1:0)*dSort.dir;});
+    let h='<tr>'+cols.map(c=>`<th data-k="${c[0]}" style="cursor:pointer">${c[1]}${dSort.k===c[0]?(dSort.dir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+    h+=rows.map(d=>`<tr><td>${d.date}</td><td>${d.format}</td><td>${d.campaign||'<span class=mini>–</span>'}</td>
+      <td>${d.class1||'–'}</td><td>${d.class2||'–'}</td><td class="ttl">${d.title||'<span class=mini>–</span>'}</td>
+      <td class="num">${fmtN(d.send)}</td><td class="num">${fmtP(d.viewRate)}</td><td class="num">${fmtP(d.clickRate)}</td></tr>`).join('');
+    const t=document.getElementById('dataTable');t.innerHTML=h;
+    t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(dSort.k===k)dSort.dir*=-1;else{dSort.k=k;dSort.dir=1;}render();});
+  }
+  ['fHalf','fClass','fFmt','fSearch'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+  render();
+}
+
+/* ===== INIT ===== */
+overview();category();bindTitle();listAnalysis();formatAnalysis();insights();dataTable();
+
+</script>
+</body>
+</html>
